@@ -1,31 +1,26 @@
 const videoFeedData = [
   {
     videoSrc: "video5.mp4",
-    title: "June 14, 2025",
     description: "Here are four summer books our editors are looking forward to.",
     isAd: false
   },
   {
     videoSrc: "video4.mp4",
-    title: "June 15, 2025",
     description: "In Little Tokyo, business owners and locals feel conflicted, frustrated by protest cleanup but in solidarity with the anti-immigration raid cause.",
     isAd: false
   },
   {
     videoSrc: "video10.mp4",
-    title: "June 13, 2025",
     description: "How does the NBA draft lottery actually work?",
     isAd: false
   },
   {
     videoSrc: "video3.mp4",
-    title: "June 15, 2025",
     description: "McCormick Place, a convention center in Chicago, went from being a killer of migratory birds to a success story. Our reporter explains how.",
     isAd: false
   },
   {
     videoSrc: "video8.mp4",
-    title: "June 15, 2025",
     description: "Smart leak detectors could save you thousands of dollars worth of damage by sensing a leak before it becomes a disaster.",
     isAd: false
   },
@@ -38,31 +33,26 @@ const videoFeedData = [
   },
   {
     videoSrc: "video7.mp4",
-    title: "June 12, 2025",
     description: "Restaurant-worthy chicken at home?",
     isAd: false
   },
   {
     videoSrc: "video2.mp4",
-    title: "June 16, 2025",
     description: "President Trump appointed Amy Coney Barrett to the Supreme Court to clinch a conservative legal revolution.",
     isAd: false
   },
   {
     videoSrc: "video6.mp4",
-    title: "June 15, 2025",
     description: "For decades, research showed that happiness tended to be high when they were young, then dipped in midlife, only to rise again as they grew old.",
     isAd: false
   },
   {
     videoSrc: "video9.mp4",
-    title: "June 10, 2025",
     description: "Jeff Goldblum's new album features his \"Wicked\" co-stars Ariana Grande and Cynthia Erivo.",
     isAd: false
   },
   {
     videoSrc: "video1.mp4",
-    title: "June 17, 2025",
     description: "President Trump has lumped together violent and peaceful protesters when speaking about the demonstrations in Los Angeles.",
     isAd: false
   }
@@ -91,8 +81,9 @@ function renderVideoFeed() {
           </button>
           <div class="video-info ad-info">
             <div class="ad-label">AD</div>
-            <img class="ad-logo" src="disney-logo.png" alt="Disney Logo" />
+            <div class="ad-brand">DISNEY</div>
             <p>${item.adMessage}</p>
+            <button class="ad-cta">Buy Tickets</button>
           </div>
         </div>
       `;
@@ -101,11 +92,18 @@ function renderVideoFeed() {
         <div class="video-container">
           <video data-src="${item.videoSrc}" loop muted playsinline preload="metadata"></video>
           ${playOverlay}
-          <button class="sound-toggle" aria-label="Toggle sound">
+          <button class="sound-toggle editorial-sound-toggle" aria-label="Toggle sound">
             <span class="icon-muted"></span>
           </button>
+          <button class="share-toggle" aria-label="Share video">
+            <svg width="45" height="45" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="0.5" width="31" height="31" rx="15.5" fill="#121212" fill-opacity="0.6"/>
+              <rect x="0.5" y="0.5" width="31" height="31" rx="15.5" stroke="#424242"/>
+              <path d="M16.007 18.42C15.669 18.42 15.39 18.127 15.39 17.777V10.752L15.436 9.711L15.026 10.228L14.104 11.268C14.0521 11.3278 13.9878 11.3756 13.9157 11.4083C13.8435 11.4409 13.7652 11.4575 13.686 11.457C13.6127 11.4581 13.5399 11.4444 13.4721 11.4165C13.4043 11.3887 13.3428 11.3474 13.2914 11.2952C13.24 11.2429 13.1997 11.1808 13.173 11.1125C13.1463 11.0443 13.1337 10.9713 13.136 10.898C13.136 10.724 13.196 10.598 13.308 10.479L15.536 8.223C15.695 8.056 15.848 8 16.006 8C16.172 8 16.318 8.056 16.477 8.223L18.705 10.479C18.7619 10.5331 18.8072 10.5982 18.838 10.6705C18.8688 10.7427 18.8844 10.8205 18.884 10.899C18.8855 10.9726 18.8721 11.0457 18.8447 11.1141C18.8172 11.1824 18.7763 11.2444 18.7242 11.2965C18.6722 11.3486 18.6102 11.3897 18.542 11.4173C18.4737 11.4449 18.4006 11.4584 18.327 11.457C18.2479 11.4569 18.1698 11.4399 18.0977 11.4074C18.0257 11.3748 17.9613 11.3273 17.909 11.268L16.988 10.228L16.577 9.718L16.63 10.752V17.777C16.63 18.127 16.351 18.42 16.007 18.42V18.42ZM12.18 24C10.75 24 10 23.218 10 21.723V14.858C10 13.357 10.75 12.581 12.181 12.581H13.991V13.971H12.267C11.657 13.971 11.319 14.306 11.319 14.977V21.597C11.319 22.268 11.657 22.603 12.267 22.603H19.733C20.336 22.603 20.681 22.268 20.681 21.598V14.977C20.681 14.307 20.336 13.971 19.733 13.971H18.029V12.581H19.819C21.257 12.581 22 13.364 22 14.858V21.723C22 23.218 21.257 24 19.819 24H12.18Z" fill="#F8F8F8"/>
+            </svg>
+          </button>
           <div class="video-info">
-            <h3>${item.title}</h3>
+            ${item.title ? `<h3>${item.title}</h3>` : ''}
             <p>${item.description}</p>
           </div>
         </div>
@@ -157,10 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const adIndex = containers.indexOf(adContainer);
     let currentIndex = 0;
     let isAnimating = false;
-    let adLock = false;
-    let adCountdownTimer = null;
-    let adLockShown = false;
-    let adHoldTriggered = false;
     let globalMuted = true;
     const allVideos = containers.map(c => c.querySelector('video'));
     const allIcons = Array.from(document.querySelectorAll('.sound-toggle span'));
@@ -171,11 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         containers.forEach((c, i) => {
             c.style.transform = `translateY(${(i - currentIndex) * 100}%)`;
         });
-        if (currentIndex === adIndex) {
-            lockAdSwipe();
-        } else {
-            unlockAdSwipe();
-        }
+        // No special handling needed for ad video anymore
     }
     function forceFirstVideo() {
         window.scrollTo(0, 0);
@@ -193,22 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 // Reveal all videos after reset
                 containers.forEach(c => c.classList.remove('hidden-on-load'));
-                // Immediately check if ad is in view after reveal
-                const adRect = adContainer.getBoundingClientRect();
-                const vh = window.innerHeight || document.documentElement.clientHeight;
-                if (
-                    adRect.top < vh * 0.3 && // at least 30% of ad is visible
-                    adRect.bottom > vh * 0.3 &&
-                    !adHoldTriggered
-                ) {
-                    lockAdSwipe();
-                    adHoldTriggered = true;
-                }
-                // After reveal, if ad is the current video, trigger ad-hold
-                if (currentIndex === adIndex && !adHoldTriggered) {
-                    lockAdSwipe();
-                    adHoldTriggered = true;
-                }
+                // No special ad handling needed anymore
             }
         }
         tryReset();
@@ -228,17 +203,6 @@ document.addEventListener('DOMContentLoaded', () => {
         c.style.zIndex = containers.length - i;
     });
 
-    // --- Glow UX for ad lock ---
-    function triggerAdCountdownGlow() {
-        if (!adLock || currentIndex !== adIndex) return;
-        const countdownDiv = document.querySelector('.ad-countdown');
-        if (countdownDiv) {
-            countdownDiv.classList.add('ad-countdown-glow');
-            setTimeout(() => {
-                countdownDiv.classList.remove('ad-countdown-glow');
-            }, 700);
-        }
-    }
 
     // Paging swipe logic
     let touchStartY = 0;
@@ -258,16 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isAnimating || gestureHandled) return;
         const touchEndY = e.changedTouches[0].clientY;
         const diff = touchStartY - touchEndY;
-        // If on ad video and adLock is true, block all swipes and trigger glow
-        if (currentIndex === adIndex && adLock) {
-            triggerAdCountdownGlow();
-            isAnimating = false;
-            touchMoved = false;
-            gestureHandled = true;
-            e.stopPropagation();
-            e.preventDefault();
-            return;
-        }
+        // Since we removed ad lock, this check is no longer needed
         // Distinguish between tap and swipe
         if (Math.abs(diff) < 10) {
             // Tap: pause/play
@@ -297,12 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let wheelTimeout = null;
     document.body.addEventListener('wheel', (e) => {
         if (isAnimating) return;
-        if (adLock && currentIndex === adIndex) {
-            triggerAdCountdownGlow();
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-        }
+        // Since we removed ad lock, this check is no longer needed
         clearTimeout(wheelTimeout);
         isAnimating = true;
         if (e.deltaY > 30 && currentIndex < containers.length - 1) {
@@ -318,15 +268,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: false });
 
     function goToIndex(index) {
-        // If on ad and adLock is true, block all transitions
-        if (currentIndex === adIndex && adLock) {
-            isAnimating = false;
-            return;
-        }
         // Only allow one video per gesture
         if (Math.abs(index - currentIndex) > 1) {
             index = currentIndex + (index > currentIndex ? 1 : -1);
         }
+        
+        // Clear manual pause state for the video we're navigating to
+        // This ensures videos auto-play when scrolled back into view via swipe/scroll
+        const targetContainer = containers[index];
+        if (targetContainer) {
+            const targetVideo = targetContainer.querySelector('video');
+            if (targetVideo) {
+                // Clear manual pause state when navigating via swipe/scroll
+                // The intersection observer will handle auto-play
+                manualPauseMap.delete(targetVideo);
+            }
+        }
+        
         // Always allow scrolling back to previous videos
         if (index < currentIndex) {
             currentIndex = index;
@@ -336,15 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 isAnimating = false;
             }, 400);
-            // If landing on ad video, trigger ad-hold if not already triggered (force for desktop)
-            if (currentIndex === adIndex && !adHoldTriggered) {
-                lockAdSwipe();
-                adHoldTriggered = true;
-            } else if (currentIndex === adIndex) {
-                unlockAdSwipe();
-            } else {
-                unlockAdSwipe();
-            }
+            // No special handling needed for ad video anymore
             return;
         }
         // Forwards navigation
@@ -355,65 +305,14 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             isAnimating = false;
         }, 400);
-        // If landing on ad video, trigger ad-hold if not already triggered (force for desktop)
-        if (currentIndex === adIndex && !adHoldTriggered) {
-            lockAdSwipe();
-            adHoldTriggered = true;
-        } else if (currentIndex === adIndex) {
-            unlockAdSwipe();
-        } else {
-            unlockAdSwipe();
-        }
+        // No special handling needed for ad video anymore
     }
 
-    // Ad lock logic
+    // Ad lock logic - removed 5s countdown, allow immediate swiping
     function lockAdSwipe() {
-        adLock = true;
+        // No longer lock the ad - users can swipe immediately
         const countdownDiv = document.querySelector('.ad-countdown');
-        let seconds = 5;
-        countdownDiv.textContent = `Skip ad in ${seconds}`;
-        countdownDiv.classList.add('ad-countdown-active');
-        countdownDiv.classList.remove('hide', 'skip');
-        countdownDiv.style.display = '';
-        if (adCountdownTimer) clearInterval(adCountdownTimer);
-        adCountdownTimer = setInterval(() => {
-            seconds--;
-            if (seconds > 0) {
-                countdownDiv.textContent = `Skip ad in ${seconds}`;
-                countdownDiv.classList.remove('skip');
-            } else {
-                countdownDiv.classList.add('hide');
-                setTimeout(() => {
-                    countdownDiv.textContent = 'Swipe to continue \u2191';
-                    countdownDiv.classList.remove('hide');
-                    countdownDiv.classList.add('skip');
-                }, 300);
-                adLock = false;
-                clearInterval(adCountdownTimer);
-                setTimeout(() => {
-                    countdownDiv.classList.add('hide');
-                    countdownDiv.classList.remove('skip', 'ad-countdown-active');
-                    countdownDiv.textContent = '';
-                    setTimeout(() => {
-                        countdownDiv.style.display = 'none';
-                    }, 300);
-                }, 4000); // Show skip message for 4s (was 2s)
-            }
-        }, 1000);
-        // Add click handler for skip state
-        countdownDiv.onclick = function() {
-            if (countdownDiv.classList.contains('skip')) {
-                goToIndex(adIndex + 1);
-            }
-        };
-    }
-    function unlockAdSwipe() {
-        adLock = false;
-        const countdownDiv = document.querySelector('.ad-countdown');
-        countdownDiv.classList.remove('ad-countdown-active', 'skip', 'hide');
-        countdownDiv.textContent = '';
         countdownDiv.style.display = 'none';
-        if (adCountdownTimer) clearInterval(adCountdownTimer);
     }
 
     // Sound toggle logic
@@ -441,12 +340,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- Tap-to-pause/resume logic (from v2/v3, with countdown resume for ad) ---
+    // Add CTA button click handlers
+    document.querySelectorAll('.ad-cta').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            window.open('https://movies.disney.com/lilo-and-stitch-2025', '_blank');
+        });
+    });
+
+    // --- Tap-to-pause/resume logic ---
     const manualPauseMap = new WeakMap();
-    let pausedAdCountdownSeconds = null;
     function handleTapPause(e) {
-        // Prevent tap-to-pause during adLock on ad
-        if (adLock && currentIndex === adIndex) return;
         if (e.type === 'click' && 'ontouchstart' in window) {
             return;
         }
@@ -454,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = e.currentTarget;
         const video = container.querySelector('video');
         const playOverlay = container.querySelector('.video-play-overlay');
-        if (e.target.closest('.sound-toggle')) {
+        if (e.target.closest('.sound-toggle') || e.target.closest('.ad-cta')) {
             return;
         }
         const isPausedByTap = manualPauseMap.get(video) || false;
@@ -462,58 +367,11 @@ document.addEventListener('DOMContentLoaded', () => {
             manualPauseMap.set(video, true);
             video.pause();
             if (playOverlay) playOverlay.classList.remove('hidden');
-            // --- Ad countdown pause logic ---
-            if (currentIndex === adIndex && adLock) {
-                if (adCountdownTimer) {
-                    // Save remaining seconds from countdownDiv text
-                    const countdownDiv = adContainer.querySelector('.ad-countdown');
-                    const match = countdownDiv.textContent.match(/(\d+)/);
-                    if (match) {
-                        pausedAdCountdownSeconds = parseInt(match[1], 10);
-                    } else {
-                        pausedAdCountdownSeconds = null;
-                    }
-                    clearInterval(adCountdownTimer);
-                    adCountdownTimer = null;
-                }
-            }
             if (e.type === 'touchend') e.preventDefault();
         } else {
             manualPauseMap.set(video, false);
             video.play().catch(() => {});
             if (playOverlay) playOverlay.classList.add('hidden');
-            // --- Ad countdown resume logic ---
-            if (currentIndex === adIndex && adLock) {
-                if (!adCountdownTimer && pausedAdCountdownSeconds && pausedAdCountdownSeconds > 0) {
-                    const countdownDiv = adContainer.querySelector('.ad-countdown');
-                    let seconds = pausedAdCountdownSeconds;
-                    countdownDiv.textContent = `Skip ad in ${seconds}`;
-                    adCountdownTimer = setInterval(() => {
-                        seconds--;
-                        if (seconds > 0) {
-                            countdownDiv.textContent = `Skip ad in ${seconds}`;
-                            countdownDiv.classList.remove('skip');
-                        } else {
-                            countdownDiv.classList.add('hide');
-                            setTimeout(() => {
-                                countdownDiv.textContent = 'Swipe to continue \u2191';
-                                countdownDiv.classList.remove('hide');
-                                countdownDiv.classList.add('skip');
-                            }, 300);
-                            adLock = false;
-                            clearInterval(adCountdownTimer);
-                            setTimeout(() => {
-                                countdownDiv.classList.add('hide');
-                                countdownDiv.classList.remove('skip');
-                                setTimeout(() => {
-                                    countdownDiv.style.display = 'none';
-                                }, 300);
-                            }, 4000);
-                        }
-                    }, 1000);
-                    pausedAdCountdownSeconds = null;
-                }
-            }
             if (e.type === 'touchend') e.preventDefault();
         }
     }
@@ -535,7 +393,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (playOverlay) playOverlay.classList.add('hidden');
                 }
             } else {
+                // When video goes out of view, pause it but DON'T mark it as manually paused
+                // This ensures it will auto-play when scrolled back into view
                 video.pause();
+                // Don't set manualPauseMap here - only tap gestures should set manual pause
             }
         });
     }, {
@@ -546,21 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(video);
     });
 
-    // Intersection Observer for ad-hold (first time ad is in view)
-    const adObserver = new window.IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !adHoldTriggered) {
-                lockAdSwipe();
-                adHoldTriggered = true;
-            }
-        });
-    }, {
-        threshold: 0.7
-    });
-    adObserver.observe(adContainer);
+    // No longer need ad-specific intersection observer
 
-    // If starting on ad video, lock swipe
-    if (currentIndex === adIndex) {
-        lockAdSwipe();
-    }
+    // No special handling needed when starting on ad video
 }); 
