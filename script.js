@@ -1,27 +1,27 @@
 const videoFeedData = [
   {
-    videoSrc: "video5.mp4",
-    description: "Here are four summer books our editors are looking forward to.",
+    videoSrc: "video1.mp4",
+    description: "President Trump promoted unproven ties between vaccines, autism and Tylenol use by pregnant women and babies.",
     isAd: false
   },
   {
-    videoSrc: "video4.mp4",
-    description: "In Little Tokyo, business owners and locals feel conflicted, frustrated by protest cleanup but in solidarity with the anti-immigration raid cause.",
-    isAd: false
-  },
-  {
-    videoSrc: "video10.mp4",
-    description: "How does the NBA draft lottery actually work?",
+    videoSrc: "video2.mp4",
+    description: "France and three other nations joined an international movement to recognize Palestinian sovereignty at a United Nations summit on Monday.",
     isAd: false
   },
   {
     videoSrc: "video3.mp4",
-    description: "McCormick Place, a convention center in Chicago, went from being a killer of migratory birds to a success story. Our reporter explains how.",
+    description: "After making landfall in the northern Philippines, Typhoon Ragasa barreled toward southern China on Tuesday, prompting hundreds of flight cancellations, mass evacuations and the closure of Hong Kong's Disneyland and Macau's casinos. It is the most powerful storm in the world so far this year.",
     isAd: false
   },
   {
-    videoSrc: "video8.mp4",
-    description: "Smart leak detectors could save you thousands of dollars worth of damage by sensing a leak before it becomes a disaster.",
+    videoSrc: "video4.mp4",
+    description: "Charlie Kirk's memorial service on Sunday began with remembrances and anecdotes from friends before turning to politics and vows to crush enemies of his conservative movement.",
+    isAd: false
+  },
+  {
+    videoSrc: "video5.mp4",
+    description: "NASA announced 10 new candidates to begin training as astronauts as part of a plan to send more astronauts to new space stations, the moon and maybe Mars.",
     isAd: false
   },
   {
@@ -32,28 +32,50 @@ const videoFeedData = [
     isAd: true
   },
   {
-    videoSrc: "video7.mp4",
-    description: "Restaurant-worthy chicken at home?",
-    isAd: false
-  },
-  {
-    videoSrc: "video2.mp4",
-    description: "President Trump appointed Amy Coney Barrett to the Supreme Court to clinch a conservative legal revolution.",
-    isAd: false
-  },
-  {
     videoSrc: "video6.mp4",
-    description: "For decades, research showed that happiness tended to be high when they were young, then dipped in midlife, only to rise again as they grew old.",
+    description: "After years of struggle, waiting, dashed hopes, diplomatic pressure and hunger strikes, Alaa Abd El Fattah, Egypt's best-known political prisoner, was pardoned on Monday, according to a statement from the president.",
+    isAd: false
+  },
+  {
+    videoSrc: "video7.mp4",
+    description: "In a new weekly series from the podcast \"The Opinions\" explores America's next story. In the first episode, Senator Elizabeth Warren argues that Democrats should have addressed the economic challenges facing working-class families long ago.",
+    isAd: false
+  },
+  {
+    videoSrc: "video8.mp4",
+    description: "Palestinians in Gaza shared mixed views after several Western countries confirmed on Sunday that they formally recognize Palestinian statehood. Many fear that the recognition will remain largely symbolic as Israel tries to negate any possibility of establishing one on the ground.",
     isAd: false
   },
   {
     videoSrc: "video9.mp4",
-    description: "Jeff Goldblum's new album features his \"Wicked\" co-stars Ariana Grande and Cynthia Erivo.",
+    description: "On the latest edition of \"The Interview,\" Reese Witherspoon opened up about surviving a \"very punishing time for women,\" the anxiety of having her children followed by the paparazzi and what she's learned on her journey to becoming an entertainment-industry powerhouse.",
     isAd: false
   },
   {
-    videoSrc: "video1.mp4",
-    description: "President Trump has lumped together violent and peaceful protesters when speaking about the demonstrations in Los Angeles.",
+    videoSrc: "video10.mp4",
+    description: "Our chief fashion critic Vanessa Friedman recaps this year's New York Fashion Week in 30 seconds with reporter Dodai Stewart.",
+    isAd: false
+  },
+  {
+    videoSrc: "ad2.mp4",
+    adMessage: "Take your images into the stratosphere with Image 2 Video in Gemini 🪐✨",
+    adLogo: "disney-logo.png",
+    adLabel: "AD",
+    isAd: true
+  },
+  {
+    videoSrc: "video11.mp4",
+    description: "Sheikh Tahnoon bin Zayed Al Nahyan of the UAE secured a tentative A.I. chip deal with the U.S. His company also struck a $2 billion deal with President Trump's crypto start-up.",
+    isAd: false
+  },
+  {
+    videoSrc: "video12.mp4",
+    description: "\"Boneless\" couches composed of only foam and fabric have been going viral on social media for their affordability and easy set up. Are they an ingenious alternative? Or more of a beanbag in a business suit? We tested two to see how they would compare with a more traditional sofa.",
+    isAd: false
+  },
+  {
+    videoSrc: "video13.mp4",
+    description: "Twenty years ago, Alinea electrified Chicago dining. Does it still matter? Ligaya Mishan, a chief restaurant critic for The New York Times, went to find out.",
     isAd: false
   }
 ];
@@ -81,9 +103,9 @@ function renderVideoFeed() {
           </button>
           <div class="video-info ad-info">
             <div class="ad-label">AD</div>
-            <div class="ad-brand">DISNEY</div>
+            <div class="ad-brand">${item.videoSrc === 'ad.mp4' ? 'DISNEY' : 'GOOGLE'}</div>
             <p>${item.adMessage}</p>
-            <button class="ad-cta">Buy Tickets</button>
+            <button class="ad-cta">${item.videoSrc === 'ad.mp4' ? 'Buy Tickets' : 'Learn More'}</button>
           </div>
         </div>
       `;
@@ -341,11 +363,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Add CTA button click handlers
-    document.querySelectorAll('.ad-cta').forEach(btn => {
+    document.querySelectorAll('.ad-cta').forEach((btn, index) => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
             e.preventDefault();
-            window.open('https://movies.disney.com/lilo-and-stitch-2025', '_blank');
+            // Find the corresponding ad container to determine which ad this is
+            const adContainer = btn.closest('.video-container');
+            const video = adContainer.querySelector('video');
+            const videoSrc = video.getAttribute('data-src');
+            
+            if (videoSrc === 'ad.mp4') {
+                window.open('https://movies.disney.com/lilo-and-stitch-2025', '_blank');
+            } else if (videoSrc === 'ad2.mp4') {
+                window.open('https://gemini.google.com/app', '_blank');
+            }
         });
     });
 

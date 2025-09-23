@@ -53,7 +53,7 @@ video {
     padding: 20px 0 20px 0;
     background: linear-gradient(
       to top,
-      rgba(0,0,0,0.7) 0%,
+      rgba(0,0,0,0.85) 0%,
       rgba(0,0,0,0.0) 95%
     );
     width: 100%;
